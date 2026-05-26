@@ -1,0 +1,34 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a1a1a; /* 給網頁一個基底深色 */
+}
+
+/* 1. 強制讓地圖填滿螢幕，並固定在最底層 */
+#myLeafletMap {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1 !important;
+}
+
+/* 2. 強制讓 p5 畫布覆蓋在最高層，且底色透明，滑鼠點擊可穿透 */
+canvas {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2 !important;
+  pointer-events: none !important; 
+  display: block;
+  
+  /* 🔥【終極救星】：強制讓畫布在瀏覽器渲染層面維持 100% 透明！ */
+  background: transparent !important; 
+  background-color: rgba(0, 0, 0, 0) !important;
+}
